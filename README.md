@@ -1,20 +1,18 @@
 # ChipletArch
 
-Die-to-die link model. This is an educational baseline implementation in Python, not a hardware-validated simulator.
+Educational Python architecture reference model.
 
-## Architecture
+## Architecture and algorithm
 
-Payload and header bytes are divided by link width in bytes per cycle, rounded up, then fixed latency is added.
+Payload plus header → serialization → fixed link delay
 
-```mermaid
-flowchart LR
- A[Workload or request] --> B[Architecture model]
- B --> C[State or timing result]
+```text
+Payload plus header → serialization → fixed link delay
 ```
 
-## Quick start
+## Run locally
 
-Requires Python 3.10+; no third-party dependencies.
+Python 3.10 or newer; standard library only.
 
 ```bash
 git clone https://github.com/Skanda-Mandya-Kumar/ChipletArch.git
@@ -23,21 +21,14 @@ python demo.py
 python -m unittest discover -v
 ```
 
-## Example
+## Files and configuration
 
-```python
-from model import link_cycles
-print(link_cycles(256,32,5,16))
-```
+- model.py: simulation API; parameters are passed through constructors or functions.
+- demo.py: example workload; modify its arguments to explore the model.
+- test_model.py: deterministic reference test.
+- docs/architecture.md: planned broader design.
+- .github/workflows/tests.yml: CI test configuration.
 
-## Repository layout
+## Scope and limitations
 
-- `model.py`: reference model and public API.
-- `demo.py`: executable example; edit inputs to explore behavior.
-- `test_model.py`: deterministic reference test.
-- `docs/architecture.md`: broader planned architecture and metrics.
-- `.github/workflows/tests.yml`: automated unit-test workflow.
-
-## Limitations and future work
-
-Abstract link model, not a UCIe protocol implementation. No benchmark or hardware validation is claimed. The architecture document describes the broader intended scope, not implemented features.
+Abstract link, not UCIe compliance. No benchmarking or hardware validation is claimed. Broader architecture features are planned, not implemented.
